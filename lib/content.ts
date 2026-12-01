@@ -39,7 +39,7 @@ export type TeachingFigure = { caption: string; after?: string } & (
       /** Points available, not the largest value scored. */
       max: number
       unit?: string
-      rows: { label: string; value: number }[]
+      rows: { label: string; value: number; of?: number }[]
     }
   | {
       kind: 'image'
