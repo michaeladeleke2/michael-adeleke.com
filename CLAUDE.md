@@ -77,8 +77,12 @@ already listed takes a removal request in Search Console, not a flag.
 renders empty with no error at all. That stripping is the hardening the 6.0.0
 upgrade was for, so the data goes around it rather than through the flag that
 turns it off. `TeachingFigure` dispatches on `figure.kind` (`scores`,
-`timeline`, `image`) and the figure is placed after the section named by
+`timeline`, `verdicts`, `image`) and the figure is placed after the section named by
 `figure.after`, defaulting to "What I made".
+
+Every entry carries one. The instructor's standing note on this portfolio is
+that it reads as text heavy, so a section that recites numbers a figure
+already shows should lose the recitation, not gain a paragraph explaining it.
 
 A `scores` row may carry its own `of`. A rubric whose categories are worth 10
 to 25 points does not compare on one axis otherwise: a 20/20 would draw

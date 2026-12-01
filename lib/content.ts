@@ -42,6 +42,10 @@ export type TeachingFigure = { caption: string; after?: string } & (
       rows: { label: string; value: number; of?: number }[]
     }
   | {
+      kind: 'verdicts'
+      rows: { label: string; call: string; holds: boolean; note?: string }[]
+    }
+  | {
       kind: 'image'
       src: string
       width: number

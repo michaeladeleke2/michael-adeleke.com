@@ -1,5 +1,6 @@
 import { LessonTimeline } from '@/components/lesson-timeline'
 import { ScoreBars } from '@/components/score-bars'
+import { Verdicts } from '@/components/verdicts'
 import type { TeachingFigure } from '@/lib/content'
 
 /**
@@ -12,6 +13,13 @@ import type { TeachingFigure } from '@/lib/content'
  * data comes in through frontmatter and the body stays prose.
  */
 export function TeachingFigure({ figure }: { figure: TeachingFigure }) {
+  if (figure.kind === 'verdicts') {
+    return (
+      <div className="mx-auto max-w-measure">
+        <Verdicts rows={figure.rows} caption={figure.caption} />
+      </div>
+    )
+  }
   if (figure.kind === 'image') {
     return (
       <figure className="mx-auto my-9 max-w-[62rem]">
