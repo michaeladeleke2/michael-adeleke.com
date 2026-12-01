@@ -64,13 +64,25 @@ prose is hard to read past a couple of lines. Two measures are in play —
 talks and awards, where 34rem shreds a reference line. A page picks one and
 sticks to it so the left edges line up.
 
-**The site is currently noindexed.** `INDEXABLE` in `lib/site.ts` is `false`,
-which adds `noindex, nofollow` to every page and withholds the sitemap. It is
-deliberately paired with a `robots.txt` that still allows crawling, because a
-disallowed crawler never reads the noindex tag and Google will list the bare
-URL anyway. Flipping it to `true` is the launch; do not flip it while the
-teaching philosophy is still a draft in the wrong voice or the example
-portfolio entry is still present.
+**The site is indexed, as of 1 December 2026.** `INDEXABLE` in `lib/site.ts`
+is `true`: no `noindex` tag, and the sitemap is served. It is paired with a
+`robots.txt` that allows crawling either way, because a disallowed crawler
+never reads the noindex tag and Google will list the bare URL anyway. Setting
+it back to `false` hides pages Google has not yet indexed; pulling one that is
+already listed takes a removal request in Search Console, not a flag.
+
+**Figure data lives in an entry's frontmatter, never as JSX in the body.**
+`next-mdx-remote` 6 strips expression attributes from MDX, so a
+`rows={[...]}` written inline never reaches the component and the figure
+renders empty with no error at all. That stripping is the hardening the 6.0.0
+upgrade was for, so the data goes around it rather than through the flag that
+turns it off. `TeachingFigure` dispatches on `figure.kind` (`scores`,
+`timeline`, `image`) and the figure is placed after the section named by
+`figure.after`, defaulting to "What I made".
+
+A `scores` row may carry its own `of`. A rubric whose categories are worth 10
+to 25 points does not compare on one axis otherwise: a 20/20 would draw
+shorter than a 24/25.
 
 **Every teaching entry needs all four sections.** `lib/content.ts` throws at
 build time if an entry is missing "What the activity asked", "What I made",

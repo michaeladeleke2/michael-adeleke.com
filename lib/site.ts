@@ -55,15 +55,16 @@ export const nav = [
 export const CV_PATH = '/cv/michael-adeleke-cv.pdf'
 
 /**
- * Flip to `true` to launch.
+ * Launched on 1 December 2026.
  *
  * While this is false every page carries <meta name="robots" content="noindex,
- * nofollow">, so the site can be live on the real domain for testing without
- * search engines indexing it. Deliberately paired with a robots.txt that still
- * ALLOWS crawling: a disallowed crawler never reads the noindex tag, and
- * Google can then list the bare URL anyway.
+ * nofollow"> and the sitemap is withheld, so the site can sit on the real
+ * domain without search engines indexing it. It is deliberately paired with a
+ * robots.txt that ALLOWS crawling either way: a disallowed crawler never reads
+ * the noindex tag, and Google will then list the bare URL anyway.
  *
- * Do not flip this until content/teaching-philosophy.mdx is in Michael's own
- * voice and the example entry in content/teaching/ has been replaced.
+ * Setting it back to false hides the site from search again, but only for
+ * pages Google has not already indexed. Removing one that is already listed
+ * takes a removal request in Search Console, not a flag.
  */
-export const INDEXABLE = false
+export const INDEXABLE = true
