@@ -73,7 +73,7 @@ const allPublications: Publication[] = [
   },
   {
     id: 'chi-ea-2025-culturally-relevant-math',
-    type: 'conference',
+    type: 'extended-abstract',
     authors: [
       'Naja A. Mack',
       'Clyde W. Tandjong',
@@ -103,12 +103,21 @@ export const publications: Publication[] = [...allPublications].sort(
   (a, b) => b.year - a.year,
 )
 
+/**
+ * A group can cover more than one type, because posters and extended
+ * abstracts are the same thing for a CV's purposes: both go through peer
+ * review, neither is a full paper. Splitting them into separate sections
+ * implied the poster was the lesser of the two, and listing the extended
+ * abstract among the full papers overstated it. One heading, named for what
+ * they have in common, is both accurate and the way a CV reads.
+ */
 export const publicationGroups: {
-  type: Publication['type']
+  types: Publication['type'][]
   heading: string
 }[] = [
-  { type: 'conference', heading: 'Peer-reviewed conference papers' },
-  // Posters are peer reviewed but they are not full papers, and a CV lists
-  // them apart. Folding one in under the heading above would overstate it.
-  { type: 'poster', heading: 'Posters' },
+  { types: ['conference'], heading: 'Peer-reviewed conference papers' },
+  {
+    types: ['poster', 'extended-abstract'],
+    heading: 'Peer-reviewed posters and extended abstracts',
+  },
 ]

@@ -21,10 +21,10 @@ export default function PublicationsPage() {
       />
 
       {publicationGroups.map((group) => {
-        const items = publications.filter((p) => p.type === group.type)
+        const items = publications.filter((p) => group.types.includes(p.type))
         if (items.length === 0) return null
         return (
-          <section key={group.type} className="mt-10">
+          <section key={group.heading} className="mt-10">
             <SectionHeading>{group.heading}</SectionHeading>
             <PublicationList items={items} />
           </section>
