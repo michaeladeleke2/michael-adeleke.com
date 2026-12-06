@@ -221,3 +221,29 @@ export function splitAfterSection(
   const next = headings[index + 1].index ?? body.length
   return [body.slice(0, next).trimEnd(), body.slice(next)]
 }
+
+/**
+ * Teaching entries in the order the index lays them out: grouped by theme,
+ * newest first within a theme. Prev/next on an entry page walks this, so
+ * "next" is the next one down the page the reader came from, not the next by
+ * date.
+ */
+export function getTeachingInIndexOrder(): Entry<TeachingFrontmatter>[] {
+  return getTeachingByTheme().flatMap((g) => g.entries)
+}
+
+/** The entry either side of `slug` in `items`, or null at either end. */
+export function neighbours<T>(
+  items: { slug: string; frontmatter: { title: string } & T }[],
+  slug: string,
+  hrefBase: string,
+) {
+  const i = items.findIndex((e) => e.slug === slug)
+  const at = (n: number) =>
+    n >= 0 && n < items.length
+      ? { href: `${hrefBase}${items[n].slug}/`, title: items[n].frontmatter.title }
+      : null
+  return i === -1
+    ? { prev: null, next: null }
+    : { prev: at(i - 1), next: at(i + 1) }
+}

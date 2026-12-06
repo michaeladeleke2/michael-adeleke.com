@@ -5,7 +5,8 @@ import { Mdx } from '@/components/mdx'
 import { FigureCarousel } from '@/components/figure-carousel'
 import { ResearchFigure } from '@/components/research-figure'
 import { PageHeader, Shell } from '@/components/page-header'
-import { getProject, getProjects } from '@/lib/content'
+import { PrevNext } from '@/components/prev-next'
+import { getProject, getProjects, neighbours } from '@/lib/content'
 
 // With output: 'export', a dynamic route whose generateStaticParams returns an
 // empty array is rejected unless this is set. It legitimately returns empty
@@ -123,6 +124,11 @@ export default async function ProjectPage({
           </ul>
         </div>
       )}
+
+      <PrevNext
+        {...neighbours(getProjects(), slug, '/research/')}
+        label="project"
+      />
     </Shell>
   )
 }

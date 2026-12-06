@@ -21,10 +21,25 @@ export default function AboutPage() {
     <Shell>
       <PageHeader title="About" />
 
+      {/* These used to be a 16rem column of seven wrapped lines in the
+          sidebar, below the fold and read by nobody. The scope of the work is
+          the first thing a reader wants and the last thing four paragraphs of
+          prose give them, so it comes first and takes the full width. */}
+      <ul className="mx-auto mt-8 flex max-w-[54rem] flex-wrap justify-center gap-2">
+        {researchInterests.map((r) => (
+          <li
+            key={r}
+            className="rounded-full border border-hairline px-3 py-1 text-xs text-ink-muted"
+          >
+            {r}
+          </li>
+        ))}
+      </ul>
+
       {/* Two columns, centred as a block. The grid is capped at its own
           content width so it sits in the middle of the shell rather than
           hugging the left edge with dead space on the right. */}
-      <div className="mx-auto mt-10 grid max-w-[54rem] gap-12 lg:grid-cols-[minmax(0,34rem)_minmax(0,16rem)]">
+      <div className="mx-auto mt-11 grid max-w-[54rem] gap-12 lg:grid-cols-[minmax(0,34rem)_minmax(0,16rem)]">
         <div className="text-base text-ink [&>*+*]:mt-[1.1em]">
           <p>
             I&rsquo;m a PhD student in Computer Science at the University of
@@ -99,17 +114,6 @@ export default function AboutPage() {
                       {e.notes.join('. ')}.
                     </p>
                   )}
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section>
-            <SectionHeading align="left">Research interests</SectionHeading>
-            <ul className="mt-3 space-y-1.5">
-              {researchInterests.map((r) => (
-                <li key={r} className="text-xs text-ink-muted">
-                  {r}
                 </li>
               ))}
             </ul>

@@ -4,11 +4,14 @@ import { notFound } from 'next/navigation'
 import { Mdx } from '@/components/mdx'
 import { VideoEmbed } from '@/components/video-embed'
 import { PageHeader, Shell } from '@/components/page-header'
+import { PrevNext } from '@/components/prev-next'
 import { TeachingFigure } from '@/components/teaching-figure'
 import {
   getTeachingEntry,
   getTeachingSlugs,
   splitAfterSection,
+  getTeachingInIndexOrder,
+  neighbours,
 } from '@/lib/content'
 
 // With output: 'export', a dynamic route whose generateStaticParams returns an
@@ -141,6 +144,11 @@ export default async function TeachingEntryPage({
           </ul>
         </section>
       )}
+
+      <PrevNext
+        {...neighbours(getTeachingInIndexOrder(), slug, '/teaching/')}
+        label="entry"
+      />
     </Shell>
   )
 }

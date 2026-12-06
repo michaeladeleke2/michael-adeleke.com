@@ -1,7 +1,10 @@
 import Link from 'next/link'
+import { AtAGlance } from '@/components/at-a-glance'
 import { HeroCapture } from '@/components/hero-capture'
 import { profiles, site } from '@/lib/site'
 import { recent } from '@/content/recent'
+import { publications } from '@/content/publications'
+import { getProjects, getTeachingEntries } from '@/lib/content'
 
 const personSchema = {
   '@context': 'https://schema.org',
@@ -33,28 +36,39 @@ const personSchema = {
   sameAs: profiles.map((p) => p.url),
 }
 
-const sections = [
-  {
-    href: '/research/',
-    title: 'Research',
-    body: 'Radar sensing, VR for learning, and K-12 computing outreach.',
-  },
-  {
-    href: '/publications/',
-    title: 'Publications',
-    body: 'Papers at SIGCSE, CHI, and BICE, with presentations and awards.',
-  },
-  {
-    href: '/teaching/',
-    title: 'Teaching',
-    body: 'Philosophy statement and a reflective portfolio of teaching artifacts.',
-  },
-  {
-    href: '/cv/',
-    title: 'CV',
-    body: 'Full curriculum vitae, readable in the browser or downloadable.',
-  },
-]
+/**
+ * The count on each card is read from the content it points at, never typed
+ * in. A hand-written "4 papers" goes stale the day a fifth is accepted, and
+ * nothing would fail to catch it.
+ */
+function sectionCards() {
+  return [
+    {
+      href: '/research/',
+      title: 'Research',
+      count: `${getProjects().length} projects`,
+      body: 'Radar sensing, VR for learning, and K-12 computing outreach.',
+    },
+    {
+      href: '/publications/',
+      title: 'Publications',
+      count: `${publications.length} papers and posters`,
+      body: 'SIGCSE, CHI and BICE, with presentations and awards.',
+    },
+    {
+      href: '/teaching/',
+      title: 'Teaching',
+      count: `${getTeachingEntries().length} portfolio entries`,
+      body: 'A philosophy statement, and artifacts paired with reflections.',
+    },
+    {
+      href: '/cv/',
+      title: 'CV',
+      count: 'Web and PDF',
+      body: 'Full curriculum vitae, readable here or downloadable.',
+    },
+  ]
+}
 
 export default function HomePage() {
   return (
@@ -107,8 +121,10 @@ export default function HomePage() {
       </section>
 
       <div className="mx-auto max-w-shell px-5 sm:px-8">
+        <AtAGlance />
+
         <section className="grid gap-5 py-10 sm:grid-cols-2 lg:grid-cols-4">
-          {sections.map((s) => (
+          {sectionCards().map((s) => (
             <Link
               key={s.href}
               href={s.href}
@@ -117,6 +133,7 @@ export default function HomePage() {
               <h2 className="font-display text-lg text-ink transition-colors duration-120 group-hover:text-accent">
                 {s.title}
               </h2>
+              <p className="mt-1 text-xs tabular-nums text-accent">{s.count}</p>
               <p className="mt-2 text-sm text-ink-muted">{s.body}</p>
             </Link>
           ))}
