@@ -6,7 +6,13 @@ import { FigureCarousel } from '@/components/figure-carousel'
 import { ResearchFigure } from '@/components/research-figure'
 import { PageHeader, Shell } from '@/components/page-header'
 import { PrevNext } from '@/components/prev-next'
-import { getProject, getProjects, neighbours } from '@/lib/content'
+import { PipelineDiagram } from '@/components/pipeline-diagram'
+import {
+  getProject,
+  getProjects,
+  neighbours,
+  splitAfterSection,
+} from '@/lib/content'
 
 // With output: 'export', a dynamic route whose generateStaticParams returns an
 // empty array is rejected unless this is set. It legitimately returns empty
@@ -45,6 +51,9 @@ export default async function ProjectPage({
   const project = getProject(slug)
   if (!project) notFound()
   const fm = project.frontmatter
+  const [beforePipeline, afterPipeline] = fm.pipeline
+    ? splitAfterSection(project.body, fm.pipeline.after ?? 'The signal pipeline')
+    : [project.body, '']
 
   return (
     <Shell>
@@ -87,7 +96,16 @@ export default async function ProjectPage({
       />
 
       <article className="mt-8 text-base text-ink">
-        <Mdx source={project.body} />
+        <Mdx source={beforePipeline} />
+        {fm.pipeline && <PipelineDiagram pipeline={fm.pipeline} />}
+        {/* The diagram's own margin replaces the heading margin that
+            prose-body zeroes on a first child, so the section after it sits
+            at the same rhythm as every other section. */}
+        {afterPipeline && (
+          <div className="mt-9">
+            <Mdx source={afterPipeline} />
+          </div>
+        )}
       </article>
 
       {fm.figures && fm.figures.length > 0 && (

@@ -12,6 +12,15 @@ stack:
   - "PyTorch"
   - "Vision Transformers"
   - "pyqtgraph"
+pipeline:
+  after: "The signal pipeline"
+  caption: "Every stage is a tab in the interface rather than a step inside a script, so a student can change the sensor configuration and watch the image at the end of the chain change."
+  steps:
+    - { label: "Raw frames", detail: "60 GHz chirps off the BGT60TR13C" }
+    - { label: "Range FFT", detail: "resolves distance" }
+    - { label: "MTI filter", detail: "suppresses static clutter" }
+    - { label: "STFT", detail: "across slow time" }
+    - { label: "Micro-Doppler image", detail: "the Vision Transformer’s input" }
 figures:
   - src: "/research/sensds/tour"
     width: 1208
@@ -35,11 +44,7 @@ so the pipeline stays visible rather than hidden behind a script.
 ## The signal pipeline
 
 Raw frames become spectrograms through a chain the interface exposes rather
-than conceals: a range FFT to resolve distance, moving target indication to
-suppress static clutter, then a short-time Fourier transform across slow time
-to produce the micro-Doppler image a Vision Transformer trains on. Chirp
-parameters are surfaced in the interface, so a student can change the sensor
-configuration and watch the image change.
+than conceals, with the chirp parameters that shape it surfaced alongside.
 
 ## Novelty scoring
 

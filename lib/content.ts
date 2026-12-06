@@ -6,6 +6,18 @@ const CONTENT_DIR = path.join(process.cwd(), 'content')
 
 export const SHOW_DRAFTS = process.env.NODE_ENV === 'development'
 
+/**
+ * An ordered processing chain rendered after the section named by `after`.
+ * Data, not markup, for the same reason TeachingFigure is: next-mdx-remote
+ * strips expression attributes from MDX, so a steps={[...]} written inline in
+ * the body never reaches the component.
+ */
+export type Pipeline = {
+  caption: string
+  after?: string
+  steps: { label: string; detail: string }[]
+}
+
 export type ProjectFrontmatter = {
   title: string
   summary: string
@@ -17,6 +29,8 @@ export type ProjectFrontmatter = {
   featured?: boolean
   order?: number
   draft?: boolean
+  /** An ordered processing chain, rendered inside the write-up. */
+  pipeline?: Pipeline
   /** Walkthrough demos rendered under the write-up. */
   figures?: {
     src: string

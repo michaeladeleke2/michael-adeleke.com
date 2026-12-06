@@ -189,6 +189,24 @@ interface a few seconds at a stage, which shows the range without turning the
 page into documentation, and it sidesteps the previous per-tab captures being
 400px wide and upscaled past legibility.
 
+## A pipeline diagram on a project page
+
+Add a `pipeline:` block to a project's MDX frontmatter and the steps render
+as a left-to-right chain, stacking to a column on a phone. It needs
+`caption` and a `steps` list of `{ label, detail }`; `after` names the
+section it is placed below, defaulting to "The signal pipeline". The last
+step takes the accent border, because it is the output the chain exists to
+produce.
+
+Same rule as the teaching figures: the data goes in frontmatter, never as
+JSX in the body, because `next-mdx-remote` 6 strips expression attributes
+and a `steps={[...]}` written inline renders empty with no error.
+
+The boxes hold real text rather than a drawn or exported image, so the
+diagram stays selectable, searchable, legible at any zoom, and reads as an
+ordered list to a screen reader. The arrows are decoration and are hidden
+from one.
+
 ## Adding content
 
 A teaching portfolio entry — `content/teaching/<slug>.mdx`:
