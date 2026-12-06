@@ -104,20 +104,21 @@ export const publications: Publication[] = [...allPublications].sort(
 )
 
 /**
- * A group can cover more than one type, because posters and extended
- * abstracts are the same thing for a CV's purposes: both go through peer
- * review, neither is a full paper. Splitting them into separate sections
- * implied the poster was the lesser of the two, and listing the extended
- * abstract among the full papers overstated it. One heading, named for what
- * they have in common, is both accurate and the way a CV reads.
+ * One heading. Every item here went through peer review, and splitting full
+ * papers from posters and extended abstracts ranked them against each other
+ * on the page when the thing they have in common is the thing that matters.
+ * The venue line under each title already says which is which.
+ *
+ * 'under-review' is deliberately not in this list: it has no entries yet, and
+ * leaving it out means an in-progress submission cannot quietly be listed as
+ * peer-reviewed published work.
  */
 export const publicationGroups: {
   types: Publication['type'][]
   heading: string
 }[] = [
-  { types: ['conference'], heading: 'Peer-reviewed conference papers' },
   {
-    types: ['poster', 'extended-abstract'],
-    heading: 'Peer-reviewed posters and extended abstracts',
+    types: ['conference', 'poster', 'extended-abstract'],
+    heading: 'Peer-reviewed publications',
   },
 ]
