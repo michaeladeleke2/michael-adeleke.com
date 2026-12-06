@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { PageHeader, SectionHeading, Shell } from '@/components/page-header'
+import { PositionsTimeline } from '@/components/positions-timeline'
 import {
   education,
   memberships,
@@ -44,44 +45,32 @@ export default function AboutPage() {
           <p>
             I&rsquo;m a PhD student in Computer Science at the University of
             Alabama, working with Dr. Chris Crawford in the Human-Technology
-            Interaction Lab (HTIL). My research explores how sensing
-            technologies, machine learning, and human-computer interaction can
-            create interactive experiences while making computing more
-            accessible and engaging to learn.
+            Interaction Lab. My research explores how sensing technologies,
+            machine learning, and human-computer interaction can create
+            interactive experiences while making computing more accessible and
+            engaging to learn.
           </p>
           <p>
             My current work focuses on radar-based sensing and micro-Doppler
-            signal processing. Using a 60 GHz radar sensor, I investigate how
-            movements can be captured, processed, and interpreted to support
-            interactive human-technology experiences. I&rsquo;m also developing
-            SensDS, a platform designed to bring radar sensing and machine
-            learning into hands-on educational settings. Rather than giving
-            students preprocessed datasets and trained models, SensDS lets them
-            collect their own data, train models, test predictions, and
-            investigate how and why those models fail. Through this work,
-            I&rsquo;m interested in making the underlying decisions and
-            limitations of machine learning visible to learners.
+            signal processing. Using a 60 GHz radar sensor, I study how
+            movement can be captured, processed, and interpreted to support
+            interactive human-technology experiences. I&rsquo;m also building
+            SensDS, a platform that brings radar sensing and machine learning
+            into hands-on educational settings. Rather than handing students
+            preprocessed datasets and trained models, it lets them collect
+            their own data, train models, test predictions, and investigate
+            how and why those models fail.
           </p>
           <p>
-            Before joining Alabama, I spent nearly three years conducting
-            research in Dr. Naja Mack&rsquo;s Human-AI eXperience Lab at Morgan
-            State University. My work spanned virtual reality for concussion
-            education, bias in conversational AI, and culturally responsive
-            computing education. I also taught Introduction to Computer Science
-            I as an adjunct instructor and coordinated CodeBears, a K–12
-            computing outreach program that introduced students to programming
-            and STEM. These experiences continue to shape my interest in
-            designing technology and learning environments that meet people
-            where they are.
-          </p>
-          <p>
-            Beyond my individual research projects, I&rsquo;m interested in
-            human-computer interaction, machine learning for interactive
-            systems, virtual reality for learning, and broadening participation
-            in computing. Across these areas, I aim to build systems that
-            people can interact with, understand, and learn from, while
-            investigating how technology can support more inclusive computing
-            experiences.
+            Before Alabama, I spent nearly three years in Dr. Naja
+            Mack&rsquo;s Human-AI eXperience Lab at Morgan State University,
+            working on virtual reality for concussion education, bias in
+            conversational AI, and culturally responsive computing education.
+            I also taught Introduction to Computer Science I as an adjunct
+            instructor and coordinated CodeBears, a K&ndash;12 computing
+            outreach program. Those years are why I care about designing
+            technology and learning environments that meet people where they
+            are.
           </p>
         </div>
 
@@ -151,47 +140,9 @@ export default function AboutPage() {
 
       <section className="mx-auto mt-12 max-w-[54rem]">
         <SectionHeading>Positions</SectionHeading>
-        {/* An ordered list, because it is one: a spine with a marker per role,
-            read newest first. The marker for a role with no end date is drawn
-            in accent, so what is current is visible without reading a date.
-            The ring punches a hole in the spine so the marker sits on it
-            rather than over it. */}
-        <ol className="relative mt-8 border-l border-hairline pl-6 sm:pl-9">
-          {positions.map((p) => {
-            const current = !p.end
-            return (
-              <li key={p.title + p.period} className="relative pb-9 last:pb-0">
-                <span
-                  aria-hidden="true"
-                  className={`absolute -left-[28.5px] top-[0.4rem] h-[9px] w-[9px] rounded-full ring-4 ring-bg sm:-left-[40.5px] ${
-                    current ? 'bg-accent' : 'bg-ink-muted'
-                  }`}
-                />
-                <p className="text-xs text-ink-muted">
-                  {p.period}
-                  {/* A real space, not just the margin: without it this reads
-                      as "presentNow" to a screen reader. */}
-                  {current && (
-                    <>
-                      {' '}
-                      <span className="ml-1 font-display text-accent">Now</span>
-                    </>
-                  )}
-                </p>
-                <p className="mt-1 font-display text-base text-ink">
-                  {p.title}
-                </p>
-                <p className="mt-0.5 text-xs text-ink-muted">
-                  {[p.org, p.location].filter(Boolean).join(', ')}
-                </p>
-                <p className="mt-2 max-w-measure text-sm text-ink-muted">
-                  {p.summary}
-                </p>
-              </li>
-            )
-          })}
-        </ol>
+        <PositionsTimeline items={positions} />
       </section>
+
     </Shell>
   )
 }
