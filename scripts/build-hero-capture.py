@@ -37,7 +37,28 @@ try:
 except ImportError:
     sys.exit("Needs: python3 -m pip install imageio imageio-ffmpeg")
 
-DEFAULT_SOURCE = "media/sensds-hero-capture.mov"
+DEFAULT_SOURCE = "media/sensds-hero-live.mov"
+
+# The master is a browser window, so almost none of the frame is the data.
+# CROP is the plot field, and it starts well right of the field's own left
+# edge on purpose: a tooltip reading "Connect to the Infineon radar board over
+# USB" sits parked over the signal from about 5s to 32s, at x 990 to 1499. It
+# cannot be cropped out vertically, because it sits exactly on the velocity
+# the signal oscillates around, so the crop starts to the right of it. That
+# also happens to be the better half of the plot: the axis runs newest to the
+# right, so this is the freshest data.
+#
+# The box is 1365x255, which is 5.35:1, near enough the band the hero layout
+# wants that nothing is rescaled. Taking the full vertical spread of the
+# signal instead would have meant squashing it threefold to reach that shape.
+CROP = (1520, 905, 2885, 1160)
+
+# The plot redraws about five times a second against a 54.55fps container, so
+# roughly eleven of every twelve decoded frames are identical. Reading every
+# fourth frame still samples each redraw twice and keeps the whole recording
+# in memory: at full size, every frame would be 16MB and the 36 seconds would
+# come to 32GB.
+READ_STRIDE = 4
 
 # The recording is variable-rate: the container reports ~14fps but the plot
 # only redraws about 1.5 times a second, so roughly twelve of every thirteen
@@ -45,8 +66,6 @@ DEFAULT_SOURCE = "media/sensds-hero-capture.mov"
 # only, and plays them at the hero's own pace. That compresses the full
 # recording into a few seconds, which is the point: more of the signal is seen.
 OUT_W = 1400
-BAND = 5.38            # output aspect ratio, matching the hero layout
-CENTRE = 0.465         # vertical centre of the signal, as a fraction of height
 FPS = 12
 MAX_FRAMES = 60        # 5s at 12fps, before the crossfade shortens it
 # Frames changing less than this share of the MEAN change are duplicates.
@@ -73,25 +92,20 @@ def load(path):
 
 
 def read_frames(path):
+    """Every READ_STRIDE-th frame, cropped to CROP as it is read."""
     r = iio.get_reader(path)
     meta = r.get_meta_data()
     fps = meta["fps"]
     total = int(fps * meta["duration"])
+    x0, y0, x1, y1 = CROP
     frames = []
-    for i in range(total):
+    for i in range(0, total, READ_STRIDE):
         try:
-            frames.append(r.get_data(i))
+            frames.append(r.get_data(i)[y0:y1, x0:x1])
         except Exception:
             break
     r.close()
-    return frames, fps
-
-
-def crop_box(h, w):
-    band_h = int(round(w / BAND))
-    top = int(round(h * CENTRE - band_h / 2))
-    top = max(0, min(h - band_h, top))
-    return (0, top, w, top + band_h)
+    return frames, fps / READ_STRIDE
 
 
 def liveliest(frames, want):
@@ -161,21 +175,19 @@ def seamless(picked):
 def main(src):
     frames, fps = read_frames(load(src))
     h, w, _ = frames[0].shape
-    box = crop_box(h, w)
     uniq = dedupe(frames)
     print(f"source: {src}")
-    print(f"  {w}x{h}, {len(frames)} decoded frames @ {fps:.1f}fps nominal")
-    print(f"  unique frames: {len(uniq)}  (~{len(uniq)/ (len(frames)/fps):.2f} real updates/sec)")
-    print(f"  crop {box} -> {box[2]-box[0]}x{box[3]-box[1]} ({BAND:.2f}:1)")
+    print(f"  crop {CROP} -> {w}x{h} ({w / h:.2f}:1)")
+    print(f"  {len(frames)} frames sampled @ {fps:.1f}fps (every {READ_STRIDE}th)")
+    print(f"  unique frames: {len(uniq)}  (~{len(uniq) / (len(frames) / fps):.2f} real updates/sec)")
 
     start = liveliest(uniq, MAX_FRAMES)
     uniq = uniq[start:start + MAX_FRAMES]
     print(f"  keeping {len(uniq)} from index {start}")
 
-    out_h = round(OUT_W * (box[3] - box[1]) / (box[2] - box[0]))
+    out_h = round(OUT_W * h / w)
     picked = [
-        Image.fromarray(f).crop(box).resize((OUT_W, out_h), Image.LANCZOS)
-        for f in uniq
+        Image.fromarray(f).resize((OUT_W, out_h), Image.LANCZOS) for f in uniq
     ]
 
     picked = seamless(picked)
@@ -220,14 +232,16 @@ def font(size, bold=False):
 def build_og(band):
     W, H = 1200, 630
     BG, INK, MUTED = (255, 255, 255), (26, 22, 20), (107, 98, 94)
+    # The band is taller than it used to be, so the type sits higher: at the
+    # old baselines the last line's descenders landed inside the navy.
     b = band.resize((W, round(W * band.size[1] / band.size[0])), Image.LANCZOS)
     img = Image.new("RGB", (W, H), BG)
     img.paste(b, (0, H - b.size[1]))
     d = ImageDraw.Draw(img)
-    d.text((72, 150), "Michael Adeleke", font=font(76, bold=True), fill=INK)
-    d.text((72, 268), "I build interactive technologies", font=font(32), fill=INK)
-    d.text((72, 312), "that make AI tangible.", font=font(32), fill=INK)
-    d.text((72, 380), "PhD student in Computer Science, The University of Alabama",
+    d.text((72, 122), "Michael Adeleke", font=font(76, bold=True), fill=INK)
+    d.text((72, 240), "I build interactive technologies", font=font(32), fill=INK)
+    d.text((72, 284), "that make AI tangible.", font=font(32), fill=INK)
+    d.text((72, 352), "PhD student in Computer Science, The University of Alabama",
            font=font(24), fill=MUTED)
     img.save("public/og.png", optimize=True)
     print(f"  wrote public/og.png ({os.path.getsize('public/og.png')/1024:.0f} KB)")

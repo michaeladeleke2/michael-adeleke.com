@@ -24,7 +24,7 @@ const allPublications: Publication[] = [
       'Elijah Ballou',
       'Michael B. Adeleke',
       'Jayden K. Briggs-Belt',
-      'D. Bertier',
+      'Destiny Bertier',
     ],
     year: 2027,
     title: 'From Summer Camp to Year-Round Computing Outreach',
