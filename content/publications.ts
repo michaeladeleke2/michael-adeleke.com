@@ -1,6 +1,6 @@
 export type Publication = {
   id: string
-  type: 'conference' | 'extended-abstract' | 'under-review'
+  type: 'conference' | 'poster' | 'extended-abstract' | 'under-review'
   authors: string[] // "Michael B. Adeleke" gets bolded at render time
   year: number
   title: string
@@ -16,6 +16,22 @@ export type Publication = {
 export const AUTHOR_SELF = 'Michael B. Adeleke'
 
 const allPublications: Publication[] = [
+  {
+    id: 'sigcse-2027-year-round-outreach',
+    type: 'poster',
+    authors: [
+      'Naja A. Mack',
+      'Elijah Ballou',
+      'Michael B. Adeleke',
+      'Jayden K. Briggs-Belt',
+      'D. Bertier',
+    ],
+    year: 2027,
+    title: 'From Summer Camp to Year-Round Computing Outreach',
+    venue:
+      'Proceedings of the 58th ACM Technical Symposium on Computer Science Education, Poster Track',
+    venueShort: 'SIGCSE TS 2027',
+  },
   {
     id: 'sigcse-2024-breaking-stereotypes',
     type: 'conference',
@@ -92,4 +108,7 @@ export const publicationGroups: {
   heading: string
 }[] = [
   { type: 'conference', heading: 'Peer-reviewed conference papers' },
+  // Posters are peer reviewed but they are not full papers, and a CV lists
+  // them apart. Folding one in under the heading above would overstate it.
+  { type: 'poster', heading: 'Posters' },
 ]
